@@ -21,7 +21,22 @@ Then open http://localhost:3000
 The app is a small HTTP server that listens on `process.env.PORT`, so it works
 on any Node host.
 
-### Option A — Render (easiest, free)
+### Option A — GitHub Pages (no backend, free, GitHub-only)
+
+A client-only build lives in `docs/` — it calls the `tikwm.com` API directly
+from the browser, so no server is needed.
+
+1. On GitHub, go to **Settings > Pages**.
+2. Under **Build and deployment > Source**, choose **Deploy from a branch**.
+3. Select branch **main** and folder **/docs**, then **Save**.
+4. After a minute your site is live at
+   `https://<username>.github.io/T_Tok/`.
+
+Note: downloads depend on the third-party API's CORS support. If a video opens
+in a new tab instead of downloading, save it from there. For guaranteed
+file downloads, use the Node server version below.
+
+### Option B — Render (full server, free)
 
 1. Push this repo to GitHub (already done).
 2. Go to https://render.com and sign in with GitHub.
