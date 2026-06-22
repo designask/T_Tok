@@ -19,7 +19,19 @@ function dlLink(url, type) {
   return `/api/download?type=${type}&url=${encodeURIComponent(url)}`;
 }
 
-async function fetchInfo() {
+// Trigger an actual file download in the browser
+function triggerDownload(href, filename) {
+  const a = document.createElement("a");
+  a.href = href;
+  if (filename) a.download = filename;
+  a.style.display = "none";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+// Paste link + click button => fetch info, then download the video directly
+async function fetchAndDownload() {
   const url = urlInput.value.trim();
   if (!url) {
     setStatus("Link එකක් දාන්න.", true);
@@ -36,6 +48,7 @@ async function fetchInfo() {
 
     if (!res.ok) throw new Error(data.error || "Failed.");
 
+    // Fill the preview (shown after download starts, for re-downloads)
     cover.src = data.cover || "";
     titleEl.textContent = data.title || "(title නැහැ)";
     authorEl.textContent = data.author ? "@" + data.author : "";
@@ -48,7 +61,10 @@ async function fetchInfo() {
     dlMusic.style.display = data.music ? "" : "none";
 
     result.classList.remove("hidden");
-    setStatus("සූදානම්! පහළින් download කරන්න.");
+
+    // Start the actual video download immediately (no watermark)
+    triggerDownload(dlLink(url, "nowm"), (data.id || "tiktok") + ".mp4");
+    setStatus("Download පටන් ගත්තා! ⬇️ පහළින් වෙනත් format download කරන්නත් පුළුවන්.");
   } catch (err) {
     setStatus(err.message || "Error එකක් ආවා.", true);
   } finally {
@@ -56,9 +72,9 @@ async function fetchInfo() {
   }
 }
 
-goBtn.addEventListener("click", fetchInfo);
+goBtn.addEventListener("click", fetchAndDownload);
 urlInput.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") fetchInfo();
+  if (e.key === "Enter") fetchAndDownload();
 });
 
 pasteBtn.addEventListener("click", async () => {
@@ -66,7 +82,7 @@ pasteBtn.addEventListener("click", async () => {
     const text = await navigator.clipboard.readText();
     if (text) {
       urlInput.value = text.trim();
-      fetchInfo();
+      fetchAndDownload();
     }
   } catch {
     setStatus("Clipboard එක read කරන්න බැරි වුණා. Manual paste කරන්න.", true);
