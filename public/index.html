@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="si">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TikTok Downloader — Watermark නැතුව</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <div class="logo">TT</div>
+        <h1>TikTok Video Downloader</h1>
+        <p>Watermark නැතුව HD video download කරගන්න. Link එක paste කරන්න.</p>
+      </header>
+
+      <section class="input-card">
+        <div class="input-row">
+          <input
+            id="urlInput"
+            type="url"
+            placeholder="https://www.tiktok.com/@user/video/..."
+            autocomplete="off"
+          />
+          <button id="pasteBtn" class="ghost" title="Paste">Paste</button>
+          <button id="goBtn" class="primary">Download</button>
+        </div>
+        <p id="status" class="status"></p>
+      </section>
+
+      <section id="result" class="result hidden">
+        <img id="cover" class="cover" alt="cover" />
+        <div class="meta">
+          <h3 id="title"></h3>
+          <p id="author"></p>
+          <div class="actions">
+            <a id="dlNoWm" class="primary" href="#">No Watermark (HD)</a>
+            <a id="dlWm" class="ghost" href="#">With Watermark</a>
+            <a id="dlMusic" class="ghost" href="#">Audio (MP3)</a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="foot">
+        තමන්ට අයිති / අවසර තියෙන content download කරන්න විතරක් පාවිච්චි කරන්න.
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
